@@ -56,10 +56,6 @@ network:
 interfaces:
 eth0:
 dhcp: yes
-dns:
-nameservers:
-- 1.1.1.1
-- 8.8.8.8
 ```
  
 ssh_authorized_keys:
@@ -73,15 +69,92 @@ $ echo "sudo system-docker start busydash" | sudo tee -a /opt/rancher/bin/start.
 $ sudo chmod 755 /opt/rancher/bin/start.sh
 ```
 
-# Deploy a VPN container
+## Making Changes after Setup
 
-[Gluetun VPN client](https://github.com/qdm12/gluetun) is a lightweight swiss-knife-like VPN client to multiple VPN service providers. It is based on Apline and supports both OpenVPN and Wireguard. 
-I use this VPN client to connect to my [Surfshark](https://surfshark.com/) VPN for any download.
+To update RancherOS configuration after booting, the `ros config set <key> <value>` command can be used.
+For more complicated settings, like the [sysctl settings](https://rancher.com/docs/os/v1.2/en/configuration/sysctl/), you can also create a small YAML file and then run `sudo ros config merge -i <your yaml file>`. Any changes will be saved on disk and a reboot will be required for changes to be applied.
 
+1. Check current configuration
+```
+[rancher@downloader ~]$ sudo ros config export
+hostname: downloader
+rancher:
+  environment:
+    EXTRA_CMDLINE: /init
+  state:
+    dev: LABEL=RANCHER_STATE
+    wait: true
+ssh_authorized_keys:
+- ssh-rsa <Your public key>
+```
+2. Set DNS servers
+`$ sudo ros config set rancher.network.dns.nameservers "['8.8.8.8','8.8.4.4']"`
 
+3. Check the DNS servers by using `get` command
+```
+$ sudo ros config get rancher.network.dns.nameservers                        
+- 8.8.8.8
+- 8.8.4.4
+```
 
+4. Change `eth1` to static ip
+Check the current ip using `ifconfig`
+```
+eth1      Link encap:Ethernet  HWaddr 08:00:27:CE:10:E4  
+          inet addr:192.168.1.122  Bcast:192.168.1.255  Mask:255.255.255.0
+          inet6 addr: fe80::a00:27ff:fece:10e4/64 Scope:Link
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:3043407 errors:0 dropped:8 overruns:0 frame:0
+          TX packets:116069 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:1198550217 (1.1 GiB)  TX bytes:16418849 (15.6 MiB)
+```
+Change the eth1 to static IP 192.168.1.123
 
+```
+$ sudo ros config set rancher.network.interfaces.eth1.address 192.168.1.123/24
+$ sudo ros config set rancher.network.interfaces.eth1.gateway 192.168.1.1
+$ sudo ros config set rancher.network.interfaces.eth1.mtu 1500
+$ sudo ros config set rancher.network.interfaces.eth1.dhcp false
+```
 
-# Build the utorrent container
+5. Verify the configuration
+```
+$ sudo ros config export
+hostname: downloader
+rancher:
+  environment:
+    EXTRA_CMDLINE: /init
+  network:
+    dns:
+      nameservers:
+      - 8.8.8.8
+      - 8.8.4.4
+    interfaces:
+      eth1:
+        address: 192.168.1.123/24
+        dhcp: false
+        gateway: 192.168.1.1
+        mtu: 1500
+  state:
+    dev: LABEL=RANCHER_STATE
+    wait: true
+ssh_authorized_keys:
+- ssh-rsa <public key>
+```
 
+6. Restart the VM 
+`sudo shutdown -r now`
 
+7. Check the IP address by ssh into `192.168.1.123`
+```
+$ ifconfig
+eth1      Link encap:Ethernet  HWaddr 08:00:27:CE:10:E4  
+          inet addr:192.168.1.123  Bcast:192.168.1.255  Mask:255.255.255.0
+          inet6 addr: fe80::a00:27ff:fece:10e4/64 Scope:Link
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:570 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:289 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:125125 (122.1 KiB)  TX bytes:35958 (35.1 KiB)
+```
