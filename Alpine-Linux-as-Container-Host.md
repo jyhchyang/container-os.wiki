@@ -75,4 +75,47 @@ alpine:~$ ip a
        valid_lft forever preferred_lft forever
 ```
 
+9. Open the APK repository configuration file:
+```
+$ su
+# vi /etc/apk/repositories
+```
+
+10. Add the following line:
+```
+http://dl-cdn.alpinelinux.org/alpine/latest-stable/community
+```
+
+11. To install Docker on Alpine Linux, run `apk add --update docker openrc`.
+
+12. To start the Docker daemon at boot, run `rc-update add docker boot`.
+
+13. To start the Docker daemon manually, run `service docker start`.
+
+14. Execute `service docker status` to ensure the status is running.
+
+15. Add 'docker-compose' in the 'Community' repository:
+```
+apk add docker-compose
+```
+
+16. Check cocker-compose version:
+```
+# docker-compose version
+docker-compose version 1.29.2, build unknown
+docker-py version: 5.0.3
+CPython version: 3.10.9
+OpenSSL version: OpenSSL 3.0.7 1 Nov 2022
+```
+
+17. 
+
+
+
+
+
+
+
+
+
 
