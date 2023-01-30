@@ -1,4 +1,4 @@
-# # Build a Alpine Linux VM
+# Build a Alpine Linux VM
 
 ## Install Alpine Linux on Virtualbox
 
