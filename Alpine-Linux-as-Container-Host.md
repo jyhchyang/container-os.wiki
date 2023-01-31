@@ -4,7 +4,7 @@
 
 1. Download the Alpine Linux ISO from [here](https://www.alpinelinux.org/downloads/)
 
-2. Create a VM on VirtualBox. Choose Linux as its type, Linux 64-2. bit as its version, 256M as its memory, 8G as its virtual disk drive.
+2. Create a VM on VirtualBox. Choose Linux as its type, Linux 64-bit as its version.
 > * Name: Alpine
 > * ISO Image: select the ISO which you have downloaded in Step 1.
 > * Type: Linux
