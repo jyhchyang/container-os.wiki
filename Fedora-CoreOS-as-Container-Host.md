@@ -23,22 +23,30 @@ Ignition is a low-level system configuration utility. The Ignition executable is
 
 Read more about [Ignition](https://coreos.github.io/ignition/examples/).
 
-1. Create a sample Ignition file
-
-
-
-2. Upload your Ignition file to github.
-
-3. [Create a Butane pointer config](https://docs.fedoraproject.org/en-US/fedora-coreos/remote-ign/) that specifies the URL of your full Ignition config:
+1. Create a sample Ignition file `example.bu`
+that modifies the default Fedora CoreOS user core to allow this user to log in with an SSH key.
 
 ```
 variant: fcos
 version: 1.4.0
-ignition:
-  config:
-    replace:
-      source: https://example.com/config.ign`
+passwd:
+  users:
+    - name: core
+      ssh_authorized_keys:
+        - ssh-rsa AAAA...
 ```
+
+2. Use Butane to convert the Butane config into an Ignition (JSON) config.
+
+Read [here](https://coreos.github.io/butane/getting-started/) to install butane
+
+```
+butane --pretty --strict example.bu > example.ign
+```
+
+3. Boot a fresh Fedora CoreOS image with the resulting Ignition configuration
+
+
 
 
 7. Shut down the virtual machine, remove the Alpine ISO from the virtual optical drive, then restart the virtual machine.
