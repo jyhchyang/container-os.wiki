@@ -41,7 +41,7 @@ passwd:
 Read [here](https://coreos.github.io/butane/getting-started/) to install butane
 
 ```
-butane --pretty --strict example.bu > example.ign
+butane --pretty --strict config.bu > config.ign
 ```
 
 3. VirtualBox command-line tool called vboxmanage, by default, is inside the Virtualbox folder, and will not be in our system path.In order to run it, we can declare it as a PATH environment variable.
