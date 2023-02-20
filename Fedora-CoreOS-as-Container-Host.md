@@ -44,6 +44,27 @@ Read [here](https://coreos.github.io/butane/getting-started/) to install butane
 butane --pretty --strict example.bu > example.ign
 ```
 
+3. VirtualBox command-line tool called vboxmanage, by default, is inside the Virtualbox folder, and will not be in our system path.In order to run it, we can declare it as a PATH environment variable.
+
+Those are using a Command prompt, use this command:
+```
+SET PATH=%PATH%;C:\Program Files\Oracle\VirtualBox
+```
+If you want to use PowerShell then run this one:
+```
+$env:PATH = $env:PATH + ";C:\Program Files\Oracle\VirtualBox"
+```
+
+ 
+
+3. Set the /Ignition/Config guest property to the contents of the pointer Ignition config. Guest properties can only be set from the host command line, and not via the GUI. To set the Ignition config for a VM in window platform:
+
+```
+SET IGN_PATH="/path/to/config.ign"
+SET VM_NAME=coreos
+VBoxManage guestproperty set "%VM_NAME%" /Ignition/Config "$(cat %IGN_PATH%)"
+```
+
 3. Boot a fresh Fedora CoreOS image with the resulting Ignition configuration
 
 
