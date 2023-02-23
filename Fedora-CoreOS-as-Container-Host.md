@@ -10,6 +10,7 @@
 > * Type: Linux
 > * Version: Other Linux (64-bit)
 > * Memory: 2048 MB 
+> * Processor: 2 CPU
 > * Virtual Disk: 20 GB
 > * Network
 > > Adapter 1 = Enable, NAT
@@ -44,26 +45,47 @@ Read [here](https://coreos.github.io/butane/getting-started/) to install butane
 butane --pretty --strict config.bu > config.ign
 ```
 
-3. VirtualBox command-line tool called vboxmanage, by default, is inside the Virtualbox folder, and will not be in our system path.In order to run it, we can declare it as a PATH environment variable.
+## Getting the config file into VM
 
-Those are using a Command prompt, use this command:
-```
-SET PATH=%PATH%;C:\Program Files\Oracle\VirtualBox
-```
-If you want to use PowerShell then run this one:
-```
-$env:PATH = $env:PATH + ";C:\Program Files\Oracle\VirtualBox"
-```
-
- 
-
-3. Set the /Ignition/Config guest property to the contents of the pointer Ignition config. Guest properties can only be set from the host command line, and not via the GUI. To set the Ignition config for a VM in window platform:
+1. The easiest way to do this is in your directory with the `example.ign` run the following to start a simple python3 webserver.:
 
 ```
-SET IGN_PATH="/path/to/config.ign"
-SET VM_NAME=coreos
-VBoxManage guestproperty set "%VM_NAME%" /Ignition/Config "$(cat %IGN_PATH%)"
+python3 -m http.server
 ```
+
+2. On the CoreOS VM, run a curl to bring it to the box: 
+```
+curl -LO <Host IP address>:8000/config.ign
+```
+
+Note: by default the python server runs on port 8000. You should now have your config.ign on your Fedora CoreOS machine.
+
+## Install the base image
+
+1. Run the coreos install using the followig basic command:
+```
+sudo coreos-installer install /dev/sda --ignition-file config.ign
+```
+You should see a default image being pulled down, and it should inject your config.ign file. It will be done when you see:
+```
+Install complete.
+```
+
+2. Shutdown the VM to remove the ISO image from the Virtual Drive using:
+```
+sudo shutdown -h now 
+```
+
+3. Power up the machine again.
+
+This will start going through the first boot, and then you should see:
+
+```
+localhost
+```
+
+### Verify your installation
+
 
 3. Boot a fresh Fedora CoreOS image with the resulting Ignition configuration
 
