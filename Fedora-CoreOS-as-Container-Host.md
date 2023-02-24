@@ -35,6 +35,22 @@ passwd:
     - name: core
       ssh_authorized_keys:
         - ssh-rsa AAAA...
+storage:
+  files:
+    - path: /etc/NetworkManager/system-connections/enp0s8.nmconnection
+      mode: 0600
+      contents:
+        inline: |
+          [connection]
+          id=enp0s8
+          type=ethernet
+          interface-name=enp0s8
+          [ipv4]
+          address1=192.168.1.123/24,192.168.1.1
+          dns=8.8.8.8;
+          dns-search=
+          may-fail=false
+          method=manual
 ```
 
 2. Use Butane to convert the Butane config into an Ignition (JSON) config.
@@ -101,16 +117,17 @@ localhost
     inet6 ::1/128 scope host 
        valid_lft forever preferred_lft forever
 2: enp0s3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
-    link/ether 08:00:27:d9:00:bf brd ff:ff:ff:ff:ff:ff
+    link/ether 08:00:27:3f:b8:a9 brd ff:ff:ff:ff:ff:ff
     inet 10.0.2.15/24 brd 10.0.2.255 scope global dynamic noprefixroute enp0s3
-       valid_lft 86163sec preferred_lft 86163sec
-    inet6 fe80::ec1f:b937:5adc:aa99/64 scope link noprefixroute 
+       valid_lft 86356sec preferred_lft 86356sec
+    inet6 fe80::a7e5:8d2d:9885:3cb9/64 scope link noprefixroute 
        valid_lft forever preferred_lft forever
 3: enp0s8: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
-    link/ether 08:00:27:21:e5:67 brd ff:ff:ff:ff:ff:ff
-    inet 192.168.1.48/24 brd 192.168.1.255 scope global dynamic noprefixroute enp0s8
-       valid_lft 86164sec preferred_lft 86164sec
-    inet6 fe80::341b:1a5f:860:2719/64 scope link noprefixroute 
+    link/ether 08:00:27:47:76:34 brd ff:ff:ff:ff:ff:ff
+    inet 192.168.1.123/24 brd 192.168.1.255 scope global noprefixroute enp0s8
+       valid_lft forever preferred_lft forever
+    inet6 fe80::c151:35d0:6264:7e44/64 scope link noprefixroute 
+       valid_lft forever preferred_lft forever
 ```
 
 2. Check docker version:
@@ -142,5 +159,5 @@ Digest: sha256:84aa3d2cd142e9954abe3a76af1c552d32c7c68ca415a5aa4ea522af3a38118c
 Status: Downloaded newer image for husseingalal/busydash:latest
 70a785e250ad80563ecc652e94090758d0f008aa6a65f7f7cbf5ebf74ebe7d50
 ```
-4. Verify linux-dash by: `http://<IP_of_machine>`
+4. Verify linux-dash by: `http://192.168.1.123`
 
