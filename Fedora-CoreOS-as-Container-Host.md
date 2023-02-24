@@ -91,7 +91,7 @@ localhost
 ### Verify your installation
 
 
-8. Login with the userid `core` you have created and check the ip address:
+1. Login with the userid `core` you have created and check the ip address:
 ```
 [core@localhost ~]$ ip a
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
@@ -112,15 +112,13 @@ localhost
        valid_lft 86164sec preferred_lft 86164sec
     inet6 fe80::341b:1a5f:860:2719/64 scope link noprefixroute ```
 
-
-16. Check docker version:
+2. Check docker version:
 
 ```
 [core@localhost ~]$ docker -v
 Docker version 20.10.21, build baeda1f
 ```
-
-17. Run linux-dash docker container to verify
+3. Run linux-dash docker container to verify
 
 ```
 # docker run -d --net=host --name busydash husseingalal/busydash
@@ -143,5 +141,5 @@ Digest: sha256:84aa3d2cd142e9954abe3a76af1c552d32c7c68ca415a5aa4ea522af3a38118c
 Status: Downloaded newer image for husseingalal/busydash:latest
 70a785e250ad80563ecc652e94090758d0f008aa6a65f7f7cbf5ebf74ebe7d50
 ```
-18. Verify linux-dash by: `http://<IP_of_machine>`
+4. Verify linux-dash by: `http://<IP_of_machine>`
 
