@@ -122,7 +122,7 @@ Docker version 20.10.21, build baeda1f
 3. Run linux-dash docker container to verify
 
 ```
-[core@localhost ~]$ docker run -d --net=host --name busydash husseingalal/busydash
+[core@localhost ~]$ sudo docker run -d --net=host --name busydash husseingalal/busydash
 Unable to find image 'husseingalal/busydash:latest' locally
 latest: Pulling from husseingalal/busydash
 Image docker.io/husseingalal/busydash:latest uses outdated schema1 manifest format. Please upgrade to a schema2 image for better future compatibility. More information at https://docs.docker.com/registry/spec/deprecated-schema-v1/
