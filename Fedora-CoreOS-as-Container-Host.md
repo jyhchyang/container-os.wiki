@@ -44,6 +44,10 @@ Read [here](https://coreos.github.io/butane/getting-started/) to install butane
 ```
 butane --pretty --strict config.bu > config.ign
 ```
+or
+```
+docker run -i --rm quay.io/coreos/fcct:release --pretty --strict < config.bu > config.ign
+```
 
 ## Getting the config file into VM
 
@@ -87,67 +91,33 @@ localhost
 ### Verify your installation
 
 
-3. Boot a fresh Fedora CoreOS image with the resulting Ignition configuration
-
-
-
-
-7. Shut down the virtual machine, remove the Alpine ISO from the virtual optical drive, then restart the virtual machine.
-
-8. Login with the userid you have created and check the ip address:
+8. Login with the userid `core` you have created and check the ip address:
 ```
-alpine:~$ ip a
-1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN qlen 1000
+[core@localhost ~]$ ip a
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
        valid_lft forever preferred_lft forever
     inet6 ::1/128 scope host 
        valid_lft forever preferred_lft forever
-2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP qlen 1000
-    link/ether 08:00:27:3b:6d:56 brd ff:ff:ff:ff:ff:ff
-    inet 10.0.2.15/24 scope global eth0
+2: enp0s3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    link/ether 08:00:27:d9:00:bf brd ff:ff:ff:ff:ff:ff
+    inet 10.0.2.15/24 brd 10.0.2.255 scope global dynamic noprefixroute enp0s3
+       valid_lft 86163sec preferred_lft 86163sec
+    inet6 fe80::ec1f:b937:5adc:aa99/64 scope link noprefixroute 
        valid_lft forever preferred_lft forever
-    inet6 fe80::a00:27ff:fe3b:6d56/64 scope link 
-       valid_lft forever preferred_lft forever
-3: eth1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP qlen 1000
-    link/ether 08:00:27:72:e6:4a brd ff:ff:ff:ff:ff:ff
-    inet 192.168.1.123/24 scope global eth1
-       valid_lft forever preferred_lft forever
-    inet6 fe80::a00:27ff:fe72:e64a/64 scope link 
-       valid_lft forever preferred_lft forever
-```
+3: enp0s8: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    link/ether 08:00:27:21:e5:67 brd ff:ff:ff:ff:ff:ff
+    inet 192.168.1.48/24 brd 192.168.1.255 scope global dynamic noprefixroute enp0s8
+       valid_lft 86164sec preferred_lft 86164sec
+    inet6 fe80::341b:1a5f:860:2719/64 scope link noprefixroute ```
 
-9. Open the APK repository configuration file:
-```
-$ su
-# vi /etc/apk/repositories
-```
 
-10. Add the following line:
+16. Check docker version:
+
 ```
-http://dl-cdn.alpinelinux.org/alpine/latest-stable/community
-```
-
-11. To install Docker on Alpine Linux, run `apk add --update docker openrc`.
-
-12. To start the Docker daemon at boot, run `rc-update add docker boot`.
-
-13. To start the Docker daemon manually, run `service docker start`.
-
-14. Execute `service docker status` to ensure the status is running.
-
-15. Add 'docker-compose' in the 'Community' repository:
-```
-apk add docker-compose
-```
-
-16. Check cocker-compose version:
-```
-# docker-compose version
-docker-compose version 1.29.2, build unknown
-docker-py version: 5.0.3
-CPython version: 3.10.9
-OpenSSL version: OpenSSL 3.0.7 1 Nov 2022
+[core@localhost ~]$ docker -v
+Docker version 20.10.21, build baeda1f
 ```
 
 17. Run linux-dash docker container to verify
