@@ -110,7 +110,8 @@ localhost
     link/ether 08:00:27:21:e5:67 brd ff:ff:ff:ff:ff:ff
     inet 192.168.1.48/24 brd 192.168.1.255 scope global dynamic noprefixroute enp0s8
        valid_lft 86164sec preferred_lft 86164sec
-    inet6 fe80::341b:1a5f:860:2719/64 scope link noprefixroute ```
+    inet6 fe80::341b:1a5f:860:2719/64 scope link noprefixroute 
+```
 
 2. Check docker version:
 
