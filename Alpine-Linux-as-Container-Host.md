@@ -17,7 +17,7 @@
 
 3. Start the VM
 
-4. Login as `root` wihtout password.
+4. Login as `root` without password.
 
 5. Run `setup-alpine` to start the Installation Wizard. Enter the answers to the questions the Wizard asked. If any misoperations, press Ctrl + c to exit the Wizard. Then restart the Installation Wizard.
 
