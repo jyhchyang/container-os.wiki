@@ -67,15 +67,10 @@ docker run -i --rm quay.io/coreos/fcct:release --pretty --strict < config.bu > c
 
 ## Getting the config file into VM
 
-1. The easiest way to do this is in your directory with the `example.ign` run the following to start a simple python3 webserver.:
+1. The easiest way to do this is in your directory with the `config.ign` run the following to start a simple python3 webserver.:
 
 ```
 python3 -m http.server
-```
-
-2. On the CoreOS VM, run a curl to bring it to the box: 
-```
-curl -LO <Host IP address>:8000/config.ign
 ```
 
 Note: by default the python server runs on port 8000. You should now have your config.ign on your Fedora CoreOS machine.
@@ -84,7 +79,7 @@ Note: by default the python server runs on port 8000. You should now have your c
 
 1. Run the coreos install using the followig basic command:
 ```
-sudo coreos-installer install /dev/sda --ignition-file config.ign
+sudo coreos-installer install /dev/sda -insecure-ignition --ignition-url http://<python http server ip>:8000/config.ign
 ```
 You should see a default image being pulled down, and it should inject your config.ign file. It will be done when you see:
 ```
