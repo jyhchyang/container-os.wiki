@@ -75,31 +75,33 @@ alpine:~$ ip a
        valid_lft forever preferred_lft forever
 ```
 
-9. Open the APK repository configuration file:
+## Install Docker on Alpine
+
+1. Open the APK repository configuration file:
 ```
 $ su
 # vi /etc/apk/repositories
 ```
 
-10. Add the following line:
+2. Add the following line:
 ```
 http://dl-cdn.alpinelinux.org/alpine/latest-stable/community
 ```
 
-11. To install Docker on Alpine Linux, run `apk add --update docker openrc`.
+3. To install Docker on Alpine Linux, run `apk add --update docker openrc`.
 
-12. To start the Docker daemon at boot, run `rc-update add docker boot`.
+4. To start the Docker daemon at boot, run `rc-update add docker boot`.
 
-13. To start the Docker daemon manually, run `service docker start`.
+5. To start the Docker daemon manually, run `service docker start`.
 
-14. Execute `service docker status` to ensure the status is running.
+6. Execute `service docker status` to ensure the status is running.
 
-15. Add 'docker-compose' in the 'Community' repository:
+7. Add 'docker-compose' in the 'Community' repository:
 ```
 apk add docker-compose
 ```
 
-16. Check cocker-compose version:
+8. Check docker-compose version:
 ```
 # docker-compose version
 docker-compose version 1.29.2, build unknown
@@ -107,8 +109,9 @@ docker-py version: 5.0.3
 CPython version: 3.10.9
 OpenSSL version: OpenSSL 3.0.7 1 Nov 2022
 ```
+## Verify your installation
 
-17. Run linux-dash docker container to verify
+1. Run linux-dash docker container to verify
 
 ```
 # docker run -d --net=host --name busydash husseingalal/busydash
@@ -131,9 +134,32 @@ Digest: sha256:84aa3d2cd142e9954abe3a76af1c552d32c7c68ca415a5aa4ea522af3a38118c
 Status: Downloaded newer image for husseingalal/busydash:latest
 70a785e250ad80563ecc652e94090758d0f008aa6a65f7f7cbf5ebf74ebe7d50
 ```
-18. Verify linux-dash by: `http://<IP_of_machine>`
+2. Verify linux-dash by: `http://<IP_of_machine>`
 
+## Install Virtualbox Guest Addition for shared folder
 
+1. Create a mount point
+```
+# mkdir -p /mnt/outside
+```
+2. Install the virtualbox guest additions and linux-virt packages
+```
+# apk add virtualbox-guest-additions linux-virt
+```
+
+3. Reboot the VM
+```
+# reboot
+```
+4. Add vboxsf module to the kernel
+```
+modprobe -a vboxsf 
+```
+
+5. Mount the `vbox_shared` folder created from Virtualbox GUI
+```
+mount -t vboxsf vbox_shared /mnt/outside
+```
 
 
 
