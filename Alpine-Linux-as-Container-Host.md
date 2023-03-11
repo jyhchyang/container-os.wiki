@@ -153,12 +153,12 @@ Status: Downloaded newer image for husseingalal/busydash:latest
 ```
 4. Add vboxsf module to the kernel
 ```
-modprobe -a vboxsf 
+# modprobe -a vboxsf 
 ```
 
 5. Mount the `vbox_shared` folder created from Virtualbox GUI
 ```
-mount -t vboxsf vbox_shared /mnt/outside
+# mount -t vboxsf vbox_shared /mnt/outside
 ```
 
 
