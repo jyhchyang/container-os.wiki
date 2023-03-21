@@ -36,10 +36,10 @@
 > * New password:
 > * Retype Password:
 > * Which timezone are you in? ('?' for list) [UTC]: Singapore
-> * HTTP/FTP pxory URL?
+> * HTTP/FTP pxory URL? none
+> * Which NTP client to run? ('busybox', 'openntpd', 'chrony' or 'none') [chrony]
 > * Enter mirror number (1-21) or URL to add (or r/f/e/done) [f]
 > * Which SSH server? ('openssh', 'dropbear' or 'none') [openssh]
-> * Which NTP client to run? ('busybox', 'openntpd', 'chrony' or 'none') [chrony]
 > * Available disks are:
 > *   sda   (21.5 GB ATA    VBOX HARDDISK    )
 > * Which disk(s) would you like to use? (or '?' for help or 'none') [none]
