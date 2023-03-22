@@ -31,6 +31,8 @@
 > * Which one do you want to initialize? (or '?' or 'done') [eth1]
 > * Ip address for eth0? (or 'dhcp', 'none', '?') [dhcp]: 192.168.1.123/24
 > * Gateway: 192.168.1.1
+> * DNS domain name? (e.g 'bar.com')
+> * DNS nameserver(s): `192.168.1.1`
 > * Do you want to do any manual network configuration? [no]
 > * Changeing password for root
 > * New password:
