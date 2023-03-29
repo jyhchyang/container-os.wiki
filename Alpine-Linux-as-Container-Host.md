@@ -74,12 +74,17 @@ alpine:~$ ip a
 
 We will need python to support Ansible 
 
-1. Install the latest version of Python i.e 3.x from the following command:
+1. Run a system update and upgrade
+```
+# apk update && apk upgrade --available 
+```
+
+2. Install the latest version of Python i.e 3.x from the following command:
 ```
 # apk add --update python3
 ```
 
-2. Verify the installed Python version
+3. Verify the installed Python version
 ```
 server1:~$ python3 -V
 Python 3.10.10
