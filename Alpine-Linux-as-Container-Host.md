@@ -12,8 +12,7 @@
 > * Memory: 2048 MB 
 > * Virtual Disk: 20 GB
 > * Network
-> > Adapter 1 = Enable, NAT
-> > Adapter 2 = Enable, Bridge
+> > Adapter 1 = Enable, Bridge
 
 3. Start the VM
 
@@ -64,18 +63,28 @@ alpine:~$ ip a
     inet6 ::1/128 scope host 
        valid_lft forever preferred_lft forever
 2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP qlen 1000
-    link/ether 08:00:27:3b:6d:56 brd ff:ff:ff:ff:ff:ff
-    inet 10.0.2.15/24 scope global eth0
-       valid_lft forever preferred_lft forever
-    inet6 fe80::a00:27ff:fe3b:6d56/64 scope link 
-       valid_lft forever preferred_lft forever
-3: eth1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP qlen 1000
     link/ether 08:00:27:72:e6:4a brd ff:ff:ff:ff:ff:ff
     inet 192.168.1.123/24 scope global eth1
        valid_lft forever preferred_lft forever
     inet6 fe80::a00:27ff:fe72:e64a/64 scope link 
        valid_lft forever preferred_lft forever
 ```
+
+## Install Python on Alpine
+
+We will need python to support Ansible 
+
+1. Install the latest version of Python i.e 3.x from the following command:
+```
+# apk add --update python3
+```
+
+2. Verify the installed Python version
+```
+server1:~$ python3 -V
+Python 3.10.10
+```
+
 
 ## Install Docker on Alpine
 
