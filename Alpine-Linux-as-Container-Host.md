@@ -203,8 +203,14 @@ Status: Downloaded newer image for husseingalal/busydash:latest
 # mount -t vboxsf vbox_shared /mnt/outside
 ```
 
-
-
+6. To set up a permanent share, enable vboxsf module and mount at startup. 
+```
+echo vboxsf > /etc/modules-load.d/vboxsf.conf
+rc-update add local default
+mkdir /mnt/outside
+echo mount -t vboxsf vbox_shared /mnt/outside > /etc/local.d/outside.start
+chmod +x /etc/local.d/outside.start
+```
 
 
 
