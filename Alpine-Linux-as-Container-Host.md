@@ -184,9 +184,9 @@ Status: Downloaded newer image for husseingalal/busydash:latest
 ```
 # mkdir -p /mnt/outside
 ```
-2. Install the virtualbox guest additions and linux-virt packages
+2. Install the linux-virt package
 ```
-# apk add virtualbox-guest-additions linux-virt
+# apk add linux-virt
 ```
 
 3. Reboot the VM
