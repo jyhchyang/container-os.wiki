@@ -212,7 +212,20 @@ echo mount -t vboxsf vbox_shared /mnt/outside > /etc/local.d/outside.start
 chmod +x /etc/local.d/outside.start
 ```
 
+## Install rsyslog to forward log to remote host
 
+1. Run the following commands
+```
+cd /etc/apk/keys
+wget http://alpine.adiscon.com/rsyslog@lists.adiscon.com-5a55e598.rsa.pub
+echo 'http://alpine.adiscon.com/3.7/stable' >> /etc/apk/repositories
+apk update
+apk add rsyslog
+```
+
+2. Edit `/etc/rsyslog.conf` to uncomment the remote syslog forwarding
+
+3. Restart the rsyslog service by run the command `# service rsyslog restart`
 
 
 
