@@ -1,6 +1,4 @@
-# Build a Ubuntu VM on Virtualbox
-
-## Install Ubuntu on Virtualbox
+# Install Ubuntu on Virtualbox
 
 1. Download the Ubuntu Server 22.04 LTS ISO from [here](https://ubuntu.com/#download)
 
@@ -17,7 +15,7 @@
 3. Start the VM
 
 
-## Installing Virtualbox guest additions on Ubuntu 22.04 LTS
+# Installing Virtualbox guest additions on Ubuntu 22.04 LTS
 1. Temporary resolve
 
 ```
