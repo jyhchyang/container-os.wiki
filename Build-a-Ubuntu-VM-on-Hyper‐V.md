@@ -37,3 +37,27 @@ sudo apt install docker-ce -y
 sudo systemctl status docker
 ```
 
+## Increase the disk space in Ubuntu VM on Hyper-V
+
+In the Hyper-V Manager
+1. Stop the Ubuntu virtual machine.
+2. Delete any save points you might have created for the VM.
+3. Select the virtual machine and go to “Settings”.
+4. Select the hard disk under the “Hardware” section.
+5. Under the path of the “Virtual hard disk”, click “edit”
+6. Follow the wizard, and choose to expand the hard disk. Choose your new disk size.
+
+In the Ubuntu VM
+```
+sudo apt install cloud-guest-utils
+sudo parted /dev/sda
+(parted) > resizepart 1
+
+When prompted for the disk end, type:
+-0
+
+When parted is done, type "quit" to exit
+```
+
+
+
