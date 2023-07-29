@@ -1,5 +1,26 @@
 # Enable Hyper-V on Win 11
 
+# Insall Openssh 
+
+1. System Update
+```
+$ sudo apt update && sudo apt upgrade
+```
+
+2. Install Openssh
+```
+$ sudo apt install openssh-server
+```
+
+3. Enable Openssh
+```
+sudo systemctl enable --now ssh
+```
+
+4. Check Openssh status
+```
+$ sudo systemctl status ssh
+```
 
 # Install Docker from the Official Repository
 1. Update the Repository 
@@ -37,9 +58,9 @@ sudo apt install docker-ce -y
 sudo systemctl status docker
 ```
 
-## Increase the disk space in Ubuntu VM on Hyper-V
+# Increase the disk space in Ubuntu VM on Hyper-V
 
-In the Hyper-V Manager
+## In the Hyper-V Manager
 1. Stop the Ubuntu virtual machine.
 2. Delete any save points you might have created for the VM.
 3. Select the virtual machine and go to “Settings”.
@@ -47,7 +68,7 @@ In the Hyper-V Manager
 5. Under the path of the “Virtual hard disk”, click “edit”
 6. Follow the wizard, and choose to expand the hard disk. Choose your new disk size.
 
-In the Ubuntu VM
+## In the Ubuntu VM
 ```
 sudo apt install cloud-guest-utils
 sudo parted /dev/sda
